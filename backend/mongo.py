@@ -1,5 +1,6 @@
 import os
 import json
+import time
 import secrets
 import hashlib
 from pathlib import Path
@@ -44,9 +45,11 @@ MONGODB_URI = sanitize_mongo_uri(raw_uri)
 MONGODB_DB_NAME = os.getenv("MONGODB_DATABASE_NAME", "querymate")
 
 _client: Optional[MongoClient] = None
+_last_mongo_fail_ts: float = 0.0
+_MONGO_RETRY_COOLDOWN_SEC = 60.0
 
 def get_mongo_client() -> Optional[MongoClient]:
-    global _client
+    global _client, _last_mongo_fail_ts
     if not MONGODB_URI:
         return None
 
@@ -62,6 +65,10 @@ def get_mongo_client() -> Optional[MongoClient]:
                 pass
             _client = None
 
+    # Avoid repeated blocking timeouts on every request when MongoDB is unreachable
+    if _last_mongo_fail_ts and (time.time() - _last_mongo_fail_ts) < _MONGO_RETRY_COOLDOWN_SEC:
+        return None
+
     # Attempt primary MONGODB_URI
     try:
         candidate = MongoClient(
@@ -71,6 +78,7 @@ def get_mongo_client() -> Optional[MongoClient]:
         )
         candidate.admin.command("ping")
         _client = candidate
+        _last_mongo_fail_ts = 0.0
         return _client
     except Exception:
         try:
@@ -88,6 +96,7 @@ def get_mongo_client() -> Optional[MongoClient]:
             )
             candidate.admin.command("ping")
             _client = candidate
+            _last_mongo_fail_ts = 0.0
             return _client
         except Exception:
             try:
@@ -96,6 +105,7 @@ def get_mongo_client() -> Optional[MongoClient]:
                 pass
 
     _client = None
+    _last_mongo_fail_ts = time.time()
     return None
 
 def get_mongo_db():

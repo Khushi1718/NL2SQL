@@ -1,5 +1,102 @@
 [
   {
+    "database_id": "db_8e506b645b",
+    "database_name": "Ecommerce Data Database",
+    "original_filename": "ecommerce_data.csv",
+    "file_type": "csv",
+    "storage_reference": "gfs_63bb80066bcf7d8747658a2b",
+    "upload_date": "2026-12-01T06:30:09.231565",
+    "table_count": 1,
+    "record_count": 12,
+    "schema_metadata": {
+      "tables": {
+        "ecommerce_data": {
+          "name": "ecommerce_data",
+          "columns": [
+            {
+              "name": "month_number",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            },
+            {
+              "name": "shirts",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            },
+            {
+              "name": "t_shirts",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            },
+            {
+              "name": "shoes",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            },
+            {
+              "name": "trousers",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            },
+            {
+              "name": "total_profit",
+              "type": "BIGINT",
+              "nullable": true,
+              "primary_key": false,
+              "foreign_key": null
+            }
+          ],
+          "primary_keys": [],
+          "foreign_keys": [],
+          "row_count": 12,
+          "sample_rows": [
+            {
+              "month_number": "1",
+              "shirts": "2500",
+              "t_shirts": "1500",
+              "shoes": "5200",
+              "trousers": "9200",
+              "total_profit": "211000"
+            },
+            {
+              "month_number": "2",
+              "shirts": "2630",
+              "t_shirts": "1200",
+              "shoes": "5100",
+              "trousers": "6100",
+              "total_profit": "183300"
+            },
+            {
+              "month_number": "3",
+              "shirts": "2140",
+              "t_shirts": "1340",
+              "shoes": "4550",
+              "trousers": "9550",
+              "total_profit": "224700"
+            }
+          ]
+        }
+      },
+      "relationships": [],
+      "table_count": 1,
+      "total_columns": 6,
+      "total_records": 12
+    },
+    "user_email": "user@nl2sql.local",
+    "user_id": "",
+    "is_default": false
+  },
+  {
     "database_id": "db_4ca69c12ca",
     "database_name": "PlayTennis Database",
     "original_filename": "PlayTennis.csv",
